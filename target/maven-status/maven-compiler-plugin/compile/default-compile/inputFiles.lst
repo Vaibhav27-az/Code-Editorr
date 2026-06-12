@@ -1,16 +1,37 @@
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\service\ErrorAnalyser.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\view\LoginView.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\server\ChatServer.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\SessionState.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\service\CompilerResult.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\service\CompilerService.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\view\ChatTab.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\MainApp.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\server\VideoRelayServer.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\service\AIService.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\view\CompilerTab.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\view\AIAssistantTab.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\view\MainWindow.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\server\AppServer.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\service\VideoService.java
-C:\Users\devan\OneDrive\Desktop\java pbl\src\main\java\com\javaplatform\view\VideoTab.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\rag\Retriever.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\view\VideoTab.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\SessionState.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\server\AppServer.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\view\AIAssistantTab.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\view\ModernMainWindow.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\memory\Message.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\server\VideoRelayServer.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\service\CompilerService.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\client\OfflineAIProvider.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\view\CompilerTab.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\tools\impl\WebSearchTool.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\ThemeManager.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\tools\impl\ReadFileTool.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\client\HybridAIProvider.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\rl\Feedback.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\view\LoginView.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\MainApp.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\client\GeminiAIProvider.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\service\VideoService.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\tools\ToolRegistry.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\rl\FeedbackStore.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\rag\DocumentLoader.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\tools\impl\CodebaseMapperTool.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\service\CompilerResult.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\view\ChatTab.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\view\MainWindow.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\utils\ResponseParser.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\client\AIFactory.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\client\UniversalAIProvider.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\service\AICodeAssistant.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\memory\ChatSession.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\service\AIService.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\service\ErrorAnalyser.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\tools\Tool.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\server\ChatServer.java
+C:\Users\Asus\OneDrive\Documents\adarsh\CODECONNECT\src\main\java\com\javaplatform\holyai\client\AIProvider.java

@@ -1,16 +1,22 @@
 package com.javaplatform.service;
 
-import org.json.*;
 import java.net.URI;
-import java.net.http.*;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublishers;
+import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.Properties;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 /**
- * Calls Google Gemini 1.5 Flash API to answer Java coding questions.
+ * Calls Google Gemini 2.5 Flash API to answer Java coding questions.
  * Falls back to offline rule-based hints if no API key is configured.
  *
  * Config: place a file named  config.properties  in the working directory:
@@ -20,7 +26,7 @@ public class AIService {
 
     private static final String GEMINI_URL =
             "https://generativelanguage.googleapis.com/v1beta/models/" +
-            "gemini-1.5-flash:generateContent?key=";
+            "gemini-2.5-flash:generateContent?key=";
 
     private static final String SYSTEM_PROMPT =
             "You are a friendly Java programming tutor for beginners. " +
@@ -95,19 +101,27 @@ public class AIService {
                 .timeout(Duration.ofSeconds(30))
                 .build();
 
-        HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
+        // Retry up to 3 times on 429 (rate limit) with exponential backoff
+        int[] retryDelays = {5, 15, 30};
+        for (int attempt = 0; attempt <= retryDelays.length; attempt++) {
+            HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
 
-        if (response.statusCode() == 200) {
-            JSONObject json = new JSONObject(response.body());
-            return json.getJSONArray("candidates")
-                       .getJSONObject(0)
-                       .getJSONObject("content")
-                       .getJSONArray("parts")
-                       .getJSONObject(0)
-                       .getString("text");
-        } else {
-            return "API Error " + response.statusCode() + ": " + response.body();
+            if (response.statusCode() == 200) {
+                JSONObject json = new JSONObject(response.body());
+                return json.getJSONArray("candidates")
+                           .getJSONObject(0)
+                           .getJSONObject("content")
+                           .getJSONArray("parts")
+                           .getJSONObject(0)
+                           .getString("text");
+            } else if (response.statusCode() == 429 && attempt < retryDelays.length) {
+                System.out.println("[AIService] Rate limited (429). Retrying in " + retryDelays[attempt] + "s...");
+                Thread.sleep(retryDelays[attempt] * 1000L);
+            } else {
+                return "API Error " + response.statusCode() + ": " + response.body();
+            }
         }
+        return "⚠ Rate limit exceeded. Please wait a moment and try again.";
     }
 
     // ── Offline fallback ─────────────────────────────────────────────────────

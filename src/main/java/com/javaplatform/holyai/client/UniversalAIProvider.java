@@ -60,27 +60,34 @@ public class UniversalAIProvider implements AIProvider {
         
         conn.setDoOutput(true);
 
-        // Build the messages JSON array manually
-        StringBuilder msgJson = new StringBuilder();
-        for (int i = 0; i < messages.size(); i++) {
-            Message m = messages.get(i);
-            msgJson.append("{ \"role\": \"").append(m.getRole()).append("\", \"content\": \"").append(m.getEscapedContent()).append("\" }");
-            if (i < messages.size() - 1) {
-                msgJson.append(",");
-            }
+        // Build request body using org.json to guarantee correct escaping
+        org.json.JSONArray msgArray = new org.json.JSONArray();
+        for (Message m : messages) {
+            org.json.JSONObject msgObj = new org.json.JSONObject();
+            msgObj.put("role", m.getRole());
+            msgObj.put("content", m.getContent());
+            msgArray.put(msgObj);
         }
-
-        String json = "{"
-                + "\"model\": \"" + model + "\","
-                + "\"messages\": [" + msgJson.toString() + "]"
-                + "}";
+        org.json.JSONObject requestBody = new org.json.JSONObject();
+        requestBody.put("model", model);
+        requestBody.put("messages", msgArray);
 
         OutputStream os = conn.getOutputStream();
-        os.write(json.getBytes());
+        os.write(requestBody.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
         os.flush();
 
-        if (conn.getResponseCode() != 200) {
-            return "[ERROR] HTTP " + conn.getResponseCode();
+        int statusCode = conn.getResponseCode();
+        if (statusCode != 200) {
+            // Read error body for proper diagnosis
+            java.io.InputStream errStream = conn.getErrorStream();
+            if (errStream != null) {
+                BufferedReader errReader = new BufferedReader(new InputStreamReader(errStream));
+                StringBuilder errBody = new StringBuilder();
+                String errLine;
+                while ((errLine = errReader.readLine()) != null) errBody.append(errLine);
+                return "[ERROR] HTTP " + statusCode + ": " + errBody;
+            }
+            return "[ERROR] HTTP " + statusCode;
         }
 
         BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
@@ -89,6 +96,17 @@ public class UniversalAIProvider implements AIProvider {
         while ((line = br.readLine()) != null) {
             response.append(line).append("\n");
         }
-        return response.toString();
+
+        // Parse OpenAI-compatible response format
+        try {
+            org.json.JSONObject responseJson = new org.json.JSONObject(response.toString().trim());
+            return responseJson.getJSONArray("choices")
+                       .getJSONObject(0)
+                       .getJSONObject("message")
+                       .getString("content");
+        } catch (Exception parseEx) {
+            // Fallback: return raw response if parsing fails
+            return response.toString();
+        }
     }
 }
