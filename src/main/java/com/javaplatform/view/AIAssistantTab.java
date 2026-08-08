@@ -1,17 +1,28 @@
 package com.javaplatform.view;
 
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 import com.javaplatform.SessionState;
 import com.javaplatform.ThemeManager;
-import com.javaplatform.service.AIService;
 import com.javaplatform.holyai.service.AICodeAssistant;
+import com.javaplatform.service.AIService;
+
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.util.concurrent.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 
 /**
  * AI Assistant tab — chat-style interface for Java coding help powered by HolyAI.
@@ -75,7 +86,19 @@ public class AIAssistantTab extends Tab {
             }
         });
 
-        HBox keyRow = new HBox(8, apiKeyField, saveKeyBtn);
+        Button testBtn = new Button("Test");
+        testBtn.setOnAction(e -> {
+            testBtn.setDisable(true);
+            executor.submit(() -> {
+                String result = AIService.ping();
+                Platform.runLater(() -> {
+                    addAIBubble("[Health Check] " + result);
+                    testBtn.setDisable(false);
+                });
+            });
+        });
+
+        HBox keyRow = new HBox(8, apiKeyField, saveKeyBtn, testBtn);
         keyRow.setAlignment(Pos.CENTER_LEFT);
 
         HBox header = new HBox(20, title, statusLabel);

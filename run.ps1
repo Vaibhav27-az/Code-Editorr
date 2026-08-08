@@ -1,6 +1,8 @@
 # ── Configuration ─────────────────────────────────────────────────────────────
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.2"
 $env:PATH = "${env:JAVA_HOME}\bin;${env:PATH}"
+# Ensure Gemini key available to the JVM and helper scripts
+$env:GEMINI_API_KEY = "YOUR_GEMINI_API_KEY_HERE"
 $MvnVersion = "3.9.6"
 $MvnDir = Join-Path $PSScriptRoot ".mvn-local"
 $MvnZip = Join-Path $MvnDir "apache-maven-$MvnVersion-bin.zip"

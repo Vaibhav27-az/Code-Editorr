@@ -16,6 +16,15 @@ public class AIFactory {
         } catch (IOException e) {
             System.err.println("Warning: config.properties not found. Using defaults.");
         }
+        // If a Gemini key is present (env or config), prefer the Gemini provider
+        String geminiKey = System.getenv("GEMINI_API_KEY");
+        if (geminiKey == null || geminiKey.isBlank()) {
+            geminiKey = props.getProperty("gemini.api.key", "").trim();
+        }
+        if (geminiKey != null && !geminiKey.isBlank()) {
+            System.out.println("[AIFactory] Using GeminiAIProvider (key from env/config).");
+            return new GeminiAIProvider(geminiKey);
+        }
 
         String url = props.getProperty("ai.url", "http://localhost:11434/api/chat");
         String model = props.getProperty("ai.model", "phi3");

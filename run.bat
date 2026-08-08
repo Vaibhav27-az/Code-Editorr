@@ -4,6 +4,8 @@ setlocal
 :: ── Configuration ─────────────────────────────────────────────────────────────
 set JAVA_HOME=C:\Program Files\Java\jdk-25.0.2
 set PATH=%JAVA_HOME%\bin;%PATH%
+:: Ensure Gemini API key is available to the JVM and helper scripts
+set GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
 set MVN_VERSION=3.9.6
 set MVN_DIR=%~dp0.mvn-local
 set MVN_ZIP=%MVN_DIR%\apache-maven-%MVN_VERSION%-bin.zip

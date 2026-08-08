@@ -28,7 +28,7 @@ Java Platform v2.0 is a **complete transformation** from a monolithic JavaFX des
 - **Real-time collaboration** for multiple users
 - **Instant Java code compilation** in sandboxed environments
 - **AI-powered assistance** with code analysis and suggestions
-- **WebRTC video calling** for live communication
+- **TCP-based video relay** for live peer-to-peer communication
 - **Complete user management** with authentication and sessions
 - **Production-ready deployment** with Docker and cloud support
 
@@ -43,7 +43,7 @@ Java Platform v2.0 is a **complete transformation** from a monolithic JavaFX des
 | **Authentication** | None | JWT + OAuth2-ready |
 | **Code Execution** | JVM Sandboxing | Docker Containers |
 | **Real-time Chat** | Basic TCP | WebSocket with History |
-| **Video Calls** | MJPEG Frames | WebRTC P2P |
+| **Video Calls** | MJPEG Frames | TCP Relay Server |
 | **Deployment** | Manual | Docker + Compose |
 | **Monitoring** | None | Logging & Health Checks |
 
@@ -74,11 +74,11 @@ Java Platform v2.0 is a **complete transformation** from a monolithic JavaFX des
 - **Integration with multiple AI providers** (OpenAI, Google Gemini)
 
 ### ✅ Video Calling
-- **WebRTC peer-to-peer** video communication
-- **HD quality video streaming**
-- **Multiple user support** for group calls
-- **Automatic fallback** if direct connection unavailable
-- **Screen sharing ready** architecture
+- **TCP-based relay** server for peer-to-peer video communication
+- **JPEG frame encoding** for efficient bandwidth usage
+- **Multiple user support** for group calls (up to 6 peers per room)
+- **Room ID encoded IP** system for easy peer discovery
+- **Webcam capture** with automatic fallback to blank frame if unavailable
 
 ### ✅ User Management
 - **JWT token-based authentication** - secure, stateless
@@ -110,7 +110,7 @@ Java Platform v2.0 is a **complete transformation** from a monolithic JavaFX des
 │  - Video Call Interface                                  │
 │  - AI Assistant Chat                                     │
 └─────────────────────┬─────────────────────────────────┘
-                      │ HTTP/HTTPS + WebSocket + WebRTC
+                      │ HTTP/HTTPS + WebSocket + TCP (Video Relay)
               ┌───────▼────────────┐
               │ API GATEWAY         │
               │ (nginx / HA Proxy)  │
